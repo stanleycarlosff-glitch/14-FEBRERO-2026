@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Katherine Tatiana 💖</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+    text-align:center;
+    color:white;
+    overflow:hidden;
+}
+
+.contenido{
+    margin-top:100px;
+}
+
+h1{
+    font-size:50px;
+}
+
+p{
+    font-size:22px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4b7d;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ffe6ec;
+}
+
+.corazon{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:flotar 5s linear infinite;
+}
+
+@keyframes flotar{
+    0%{ transform: translateY(0); opacity:1;}
+    100%{ transform: translateY(-800px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenido">
+    <h1>Katherine Tatiana 💖</h1>
+    <p>Segundo año que pasaremos este 14 de febrero juntos ✨</p>
+    <button onclick="abrirCancion()">Escuchar nuestra canción 🎶</button>
+</div>
+
+<script>
+function abrirCancion(){
+    window.open("https://youtu.be/qWJMm0MaF8A?si=rK4GUyn8LXgvfEuR", "_blank");
+}
+
+// Corazones flotando
+function crearCorazon(){
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤️";
+    corazon.style.left = Math.random() * window.innerWidth + "px";
+    corazon.style.top = window.innerHeight + "px";
+    corazon.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
